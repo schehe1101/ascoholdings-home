@@ -62,6 +62,11 @@ function drawSupport(items, updated, failed) {
 
 (async () => {
   if (!document.getElementById('support-preview') && !document.getElementById('support-list')) return;
+  // 불러오는 동안 빈 칸 대신 안내
+  ['support-preview', 'support-list'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<p class="sp__empty" role="status">공고를 불러오는 중입니다.</p>';
+  });
   try {
     // 브라우저에 저장해 둔 옛 목록을 쓰지 않고 늘 ascowork 에 새로 물어봄 (관리센터에서 숨기면 바로 반영)
     const res = await fetch(SUPPORT_API, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
