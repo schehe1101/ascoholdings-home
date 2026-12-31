@@ -339,3 +339,23 @@ h1 { line-height: 1.18; } h2 { line-height: 1.25; }
 .sp__badge { white-space: nowrap; flex: none; }
 .sp__top { flex-wrap: wrap; }
 .sp__org { min-width: 0; }
+
+/* 아스코가 만든 서비스: 상단 로고 옆 링크 */
+.mast__apps { display: flex; align-items: center; gap: var(--space-md); padding-inline-start: var(--space-lg); border-inline-start: 1px solid var(--color-gold-line); font-size: var(--text-sm); }
+.mast__apps a { display: inline-flex; align-items: center; min-height: 44px; color: color-mix(in oklab, var(--color-board-type) 62%, transparent); text-decoration: none; }
+.mast__apps a:hover { color: var(--color-gold); text-decoration: underline; text-decoration-color: var(--color-gold); }
+.mast__apps a:focus-visible { outline: 2px solid var(--color-focus-dark); outline-offset: 2px; }
+.mast__nav-app { display: none; }
+@media (max-width: 60rem) {
+  .mast__apps { display: none; }
+  .js .mast__nav .mast__nav-app { display: block; font-size: var(--text-sm); color: color-mix(in oklab, var(--color-board-type) 70%, transparent); }
+  .js .mast__nav .mast__nav-app:first-of-type { margin-top: var(--space-sm); border-top: 1px solid var(--color-gold-line); }
+}
+/* 아스코가 직접 만든 프로그램 */
+.apps { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.app { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); border-radius: 2px; border-top: 3px solid var(--color-gold-deep); }
+.app__name { font-family: var(--font-serif); font-weight: 500; font-size: var(--text-xl); letter-spacing: -0.01em; }
+.app__desc { color: var(--color-ink-2); }
+.app__acts { margin-top: auto; padding-top: var(--space-sm); display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
+.app__acts .link { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 40rem) { .apps { grid-template-columns: minmax(0, 1fr); } }
