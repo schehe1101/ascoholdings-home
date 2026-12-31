@@ -306,3 +306,18 @@ h1 { line-height: 1.18; } h2 { line-height: 1.25; }
 
 /* 첫 화면 제목: 뜻 단위로 줄 나눔 */
 .hero h1 .h-line { display: inline-block; }
+
+/* 계약서 아래 문구 강조 (휴가·퇴사·4대 보험 걱정 없음) */
+:root { --color-gold-wash: oklch(76% 0.095 82 / 0.18); }
+.sheet { padding-bottom: var(--space-xl); }
+.sheet__foot {
+  position: static; max-width: calc(100% - 104px); margin-top: var(--space-lg);
+  padding: var(--space-sm) var(--space-md); border-left: 3px solid var(--color-gold-deep); border-radius: 2px;
+  background: var(--color-gold-wash); color: var(--color-print);
+  font-size: var(--text-sm); font-weight: 600; line-height: 1.5;
+}
+.stamp { bottom: var(--space-xl); }
+/* 강조 문구가 작은 카드에 가리지 않게 책상 높이를 늘림 */
+.hero__desk { min-height: 640px; }
+@media (max-width: 60rem) { .hero__desk { min-height: 640px; } }
+@media (max-width: 40rem) { .hero__desk { min-height: 660px; } }
