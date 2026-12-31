@@ -303,3 +303,6 @@ h1 { line-height: 1.18; } h2 { line-height: 1.25; }
 
 @media (max-width: 60rem) { .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .sp-grid { grid-template-columns: minmax(0, 1fr); } .sp-bar { align-items: stretch; } .sp-tabs { align-self: flex-start; } }
+
+/* 첫 화면 제목: 뜻 단위로 줄 나눔 */
+.hero h1 .h-line { display: inline-block; }
