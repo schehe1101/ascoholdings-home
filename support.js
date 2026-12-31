@@ -63,7 +63,8 @@ function drawSupport(items, updated, failed) {
 (async () => {
   if (!document.getElementById('support-preview') && !document.getElementById('support-list')) return;
   try {
-    const res = await fetch(SUPPORT_API, { signal: AbortSignal.timeout(8000) });
+    // 브라우저에 저장해 둔 옛 목록을 쓰지 않고 늘 ascowork 에 새로 물어봄 (관리센터에서 숨기면 바로 반영)
+    const res = await fetch(SUPPORT_API, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error(String(res.status));
     const data = await res.json();
     drawSupport(data.items, data.updated, false);
