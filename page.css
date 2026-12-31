@@ -330,3 +330,12 @@ h1 { line-height: 1.18; } h2 { line-height: 1.25; }
 /* 누르는 영역 키우기 */
 .sp-cta__tel { display: inline-flex; align-items: center; min-height: 44px; }
 .section__head .link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 지원사업 칸: 등록·신고 안내 */
+.sp__cred { margin-top: var(--space-sm); max-width: 62ch; padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.sp__cred strong { color: var(--color-ink); font-weight: 600; }
+.sp__lead { max-width: 62ch; }
+/* 공고 카드: 마감 표시가 두 줄로 깨지지 않게 */
+.sp__badge { white-space: nowrap; flex: none; }
+.sp__top { flex-wrap: wrap; }
+.sp__org { min-width: 0; }
